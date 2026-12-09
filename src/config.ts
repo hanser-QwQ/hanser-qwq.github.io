@@ -50,9 +50,8 @@ export const navBarConfig: NavBarConfig = {
 			external: true, // Show an external link icon and will open in a new tab
 		},
 		{
-			name: "RSS",
-			url: "/rss.xml",
-			external: true,
+			name: "RSS订阅",
+			url: "/subscribe/",
 		},
 	],
 };

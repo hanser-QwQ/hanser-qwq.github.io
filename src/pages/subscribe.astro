@@ -1,0 +1,52 @@
+---
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { url } from "../utils/url-utils";
+
+const feedPath = url("/rss.xml");
+const feedAddress = new URL(feedPath, Astro.site ?? Astro.url).href;
+---
+
+<MainGridLayout title="RSS订阅" description="通过RSS阅读器接收小树洞的新文章。">
+    <section class="card-base px-6 py-7 sm:px-9" aria-labelledby="rss-title">
+        <h1 id="rss-title" class="text-90 text-3xl font-bold">RSS订阅</h1>
+        <p class="text-75 mt-3 leading-relaxed">
+            把下面的地址添加到RSS阅读器，新文章发布后就会出现在你的订阅列表里。
+        </p>
+
+        <label for="rss-address" class="text-90 mt-6 mb-2 block text-sm font-medium">订阅地址</label>
+        <div class="flex flex-wrap items-stretch gap-2">
+            <input
+                id="rss-address"
+                type="text"
+                readonly
+                value={feedAddress}
+                class="text-90 min-w-0 grow basis-56 rounded-lg border border-black/10 bg-transparent px-3 py-2.5 font-mono text-sm dark:border-white/15"
+            />
+            <button id="copy-rss-address" type="button" class="btn-regular shrink-0 rounded-lg px-4 py-2.5 text-sm font-medium">
+                复制地址
+            </button>
+        </div>
+        <p id="rss-copy-status" role="status" class="text-75 mt-2 min-h-5 text-sm"></p>
+
+        <a href={feedPath} data-no-swup class="link text-[var(--primary)] text-sm font-medium">查看RSS XML</a>
+
+        <script is:inline type="module">
+            const button = document.getElementById("copy-rss-address");
+            const address = document.getElementById("rss-address");
+            const status = document.getElementById("rss-copy-status");
+
+            if (button && address && status) {
+                button.onclick = async () => {
+                    try {
+                        await navigator.clipboard.writeText(address.value);
+                        status.textContent = "已复制订阅地址。";
+                    } catch {
+                        address.focus();
+                        address.select();
+                        status.textContent = "已选中订阅地址，请手动复制。";
+                    }
+                };
+            }
+        </script>
+    </section>
+</MainGridLayout>
