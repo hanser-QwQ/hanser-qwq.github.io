@@ -26,7 +26,9 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await entry.render();
 const coverBasePath = path.join("content/posts/", getDir(entry.id));
-const shareImage = entry.data.image ? { src: entry.data.image, basePath: coverBasePath } : undefined;
+const shareImage = entry.data.image
+	? { src: entry.data.image, basePath: coverBasePath }
+	: undefined;
 
 const jsonLd = {
 	"@context": "https://schema.org",

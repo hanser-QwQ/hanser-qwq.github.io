@@ -31,7 +31,9 @@ let panel: HTMLDivElement;
 $: query = keyword.trim().toLowerCase();
 $: matchingProjects = query
 	? projects.filter(({ title, description, keywords }) =>
-			[title, description, keywords].some((text) => text.toLowerCase().includes(query)),
+			[title, description, keywords].some((text) =>
+				text.toLowerCase().includes(query),
+			),
 		)
 	: [];
 $: void searchArticles(query);
@@ -88,7 +90,8 @@ async function toggleMobileSearch() {
 
 function handleOutsideClick(event: MouseEvent) {
 	if (!(event.target instanceof Element)) return;
-	if (!event.target.closest("#search-panel, #search-bar, #search-switch")) isOpen = false;
+	if (!event.target.closest("#search-panel, #search-bar, #search-switch"))
+		isOpen = false;
 }
 
 function handleEscape(event: KeyboardEvent) {
