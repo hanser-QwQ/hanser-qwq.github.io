@@ -1,0 +1,41 @@
+---
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+
+const projects = [
+	{
+		title: "三消小径",
+		description: "交换相邻方块完成消除，达成关卡目标后解锁下一关。",
+		url: "https://hanser-qwq.github.io/3match-game/",
+	},
+	{
+		title: "旅行者金唱片解码台",
+		description: "从唱片录音中逐列还原图像，还可以听到不同语言的问候。",
+		url: "https://hanser-qwq.github.io/GoldenRecord_Decoder/",
+	},
+];
+---
+
+<MainGridLayout title="其他" description="三消小径和旅行者金唱片解码台的在线入口。">
+    <section class="card-base px-6 py-7 sm:px-9" aria-labelledby="other-title">
+        <h1 id="other-title" class="text-90 text-3xl font-bold">其他</h1>
+        <ul class="mt-5 space-y-3">
+            {projects.map((project) => (
+                <li>
+                    <a
+                        href={project.url}
+                        target="_blank"
+                        rel="external noopener"
+                        data-no-swup
+                        class="group block rounded-xl border border-black/10 p-4 hover:bg-[var(--btn-plain-bg-hover)] dark:border-white/15"
+                    >
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                            <h2 class="text-90 text-lg font-bold group-hover:text-[var(--primary)]">{project.title}</h2>
+                            <span class="text-75 rounded-md bg-[var(--btn-regular-bg)] px-2 py-0.5 text-sm">外链</span>
+                        </div>
+                        <p class="text-75 mt-1 leading-relaxed">{project.description}</p>
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </section>
+</MainGridLayout>
