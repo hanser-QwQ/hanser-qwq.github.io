@@ -1,0 +1,36 @@
+---
+import { navBarConfig } from "../config";
+import { LinkPresets } from "../constants/link-presets";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { getSortedPostsList } from "../utils/content-utils";
+import { getPostUrlBySlug, url } from "../utils/url-utils";
+
+const pages = navBarConfig.links
+	.map((link) => (typeof link === "number" ? LinkPresets[link] : link))
+	.filter((link) => !link.external);
+const posts = await getSortedPostsList();
+---
+
+<MainGridLayout title="站点地图" description="浏览小树洞的站内页面和已发布文章。">
+    <div class="card-base px-6 py-7 sm:px-9">
+        <h1 class="text-90 text-3xl font-bold">站点地图</h1>
+        <div class="mt-6 grid gap-6 sm:grid-cols-2">
+            <section aria-labelledby="sitemap-pages">
+                <h2 id="sitemap-pages" class="text-90 text-lg font-bold">站内页面</h2>
+                <ul class="mt-3 space-y-2">
+                    {pages.map((page) => (
+                        <li><a class="text-75 link hover:text-[var(--primary)]" href={url(page.url)}>{page.name}</a></li>
+                    ))}
+                </ul>
+            </section>
+            <section aria-labelledby="sitemap-posts">
+                <h2 id="sitemap-posts" class="text-90 text-lg font-bold">文章</h2>
+                <ul class="mt-3 space-y-2">
+                    {posts.map((post) => (
+                        <li><a class="text-75 link hover:text-[var(--primary)]" href={getPostUrlBySlug(post.slug)}>{post.data.title}</a></li>
+                    ))}
+                </ul>
+            </section>
+        </div>
+    </div>
+</MainGridLayout>
