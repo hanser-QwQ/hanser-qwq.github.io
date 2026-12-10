@@ -2,6 +2,7 @@
 import path from "node:path";
 import License from "@components/misc/License.astro";
 import Markdown from "@components/misc/Markdown.astro";
+import TOC from "@components/widget/TOC.astro";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
@@ -23,9 +24,9 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content, headings } = await entry.render();
-
-const { remarkPluginFrontmatter } = await entry.render();
+const { Content, headings, remarkPluginFrontmatter } = await entry.render();
+const coverBasePath = path.join("content/posts/", getDir(entry.id));
+const shareImage = entry.data.image ? { src: entry.data.image, basePath: coverBasePath } : undefined;
 
 const jsonLd = {
 	"@context": "https://schema.org",
@@ -42,10 +43,9 @@ const jsonLd = {
 	inLanguage: entry.data.lang
 		? entry.data.lang.replace("_", "-")
 		: siteConfig.lang.replace("_", "-"),
-	// TODO include cover image here
 };
 ---
-<MainGridLayout banner={entry.data.image} title={entry.data.title} description={entry.data.description} lang={entry.data.lang} setOGTypeArticle={true} headings={headings}>
+<MainGridLayout banner={entry.data.image} title={entry.data.title} description={entry.data.description} lang={entry.data.lang} setOGTypeArticle={true} headings={headings} shareImage={shareImage}>
     <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
     <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative mb-4">
         <div id="post-container" class:list={["card-base z-10 px-6 md:px-9 pt-6 pb-4 relative w-full ",
@@ -95,10 +95,19 @@ const jsonLd = {
                 {!entry.data.image && <div class="border-[var(--line-divider)] border-dashed border-b-[1px] mb-5"></div>}
             </div>
 
+            {siteConfig.toc.enable && headings.length > 0 && (
+                <details class="mb-5 rounded-xl border border-black/10 dark:border-white/15 2xl:hidden" data-pagefind-ignore>
+                    <summary class="text-90 cursor-pointer rounded-xl px-4 py-3 font-medium hover:bg-[var(--btn-plain-bg-hover)]">
+                        目录
+                    </summary>
+                    <TOC headings={headings} inline class="block max-h-72 overflow-y-auto px-2 pb-2" />
+                </details>
+            )}
+
             <!-- always show cover as long as it has one -->
 
             {entry.data.image &&
-                <ImageWrapper id="post-cover" src={entry.data.image} basePath={path.join("content/posts/", getDir(entry.id))} class="mb-8 rounded-xl banner-container onload-animation"/>
+                <ImageWrapper id="post-cover" src={entry.data.image} basePath={coverBasePath} class="mb-8 rounded-xl banner-container onload-animation"/>
             }
 
 
