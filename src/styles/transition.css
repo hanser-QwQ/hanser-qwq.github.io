@@ -6,6 +6,24 @@ html.is-animating .transition-swup-fade {
     @apply opacity-0 translate-y-4
 }
 
+/* Wait for Swup's initial scroll before the new TOC can receive clicks. */
+html.is-rendering.is-animating #toc {
+    visibility: hidden;
+}
+html.is-animating #toc {
+    transform: none;
+}
+
+/* Keep the destination still if a reader follows an anchor during the entrance animation. */
+#main-grid:has(.markdown-content :target),
+#swup-container:has(.markdown-content :target) {
+    transition-property: opacity;
+}
+#content-wrapper:has(.markdown-content :target),
+.markdown-content:has(:target) {
+    transform: none !important;
+}
+
 /* Fade-in animations for components */
 @keyframes fade-in-up {
     0% {

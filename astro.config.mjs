@@ -39,7 +39,8 @@ export default defineConfig({
 			// the default value `transition-` cause transition delay
 			// when the Tailwind class `transition-all` is used
 			containers: ["main", "#toc"],
-			smoothScrolling: true,
+			// Reset scroll synchronously so a late scroll-to-top cannot undo a TOC jump.
+			smoothScrolling: false,
 			cache: true,
 			preload: true,
 			accessibility: true,
