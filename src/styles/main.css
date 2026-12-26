@@ -60,15 +60,6 @@
         hover:decoration-[var(--link-hover)] active:decoration-[var(--link-active)] underline-offset-[0.25rem]
     }
 
-    .toc-hide,
-    .toc-not-ready {
-        @apply opacity-0 pointer-events-none
-    }
-
-    #toc-inner-wrapper {
-        mask-image: linear-gradient(to bottom, transparent 0%, black 2rem, black calc(100% - 2rem), transparent 100%);
-    }
-
     .hide-scrollbar {
         scrollbar-width: none;
         -ms-overflow-style: none;
@@ -114,6 +105,10 @@
 
 .custom-md img, #post-cover img {
     @apply cursor-zoom-in
+}
+
+.markdown-content :is(h1, h2, h3, h4, h5, h6)[id] {
+    scroll-margin-top: 1rem;
 }
 
 ::selection {

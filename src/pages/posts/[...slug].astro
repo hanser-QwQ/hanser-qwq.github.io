@@ -2,7 +2,6 @@
 import path from "node:path";
 import License from "@components/misc/License.astro";
 import Markdown from "@components/misc/Markdown.astro";
-import TOC from "@components/widget/TOC.astro";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
@@ -96,15 +95,6 @@ const jsonLd = {
                 ></PostMetadata>
                 {!entry.data.image && <div class="border-[var(--line-divider)] border-dashed border-b-[1px] mb-5"></div>}
             </div>
-
-            {siteConfig.toc.enable && headings.length > 0 && (
-                <details class="mb-5 rounded-xl border border-black/10 dark:border-white/15 2xl:hidden" data-pagefind-ignore>
-                    <summary class="text-90 cursor-pointer rounded-xl px-4 py-3 font-medium hover:bg-[var(--btn-plain-bg-hover)]">
-                        目录
-                    </summary>
-                    <TOC headings={headings} inline class="block max-h-72 overflow-y-auto px-2 pb-2" />
-                </details>
-            )}
 
             <!-- always show cover as long as it has one -->
 
